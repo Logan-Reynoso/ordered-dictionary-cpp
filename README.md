@@ -1,8 +1,10 @@
-# Red-Black Tree Dictionary
+# Ordered Dictionary in C++
 
-A C++17 ordered dictionary backed by a left-leaning red-black tree, not a wrapper around the standard library map. It rebalances during insertion and deletion with rotations and recoloring. Nodes own their children with unique pointers. Lookups and mutations take O(log n); collecting an ordered snapshot takes O(n).
+A word-count CLI backed by a red-black tree I can check after every update. It counts words or lists them once in sorted order. The comparison tests use std::map as a reference; the dictionary itself doesn't wrap it.
 
-Build with a C++17 compiler and make. Try both modes:
+## Try it
+
+Use make and a C++17 compiler.
 
 ~~~sh
 make
@@ -11,6 +13,8 @@ printf 'Blue slug blue\n' | ./words --unique
 make test
 ~~~
 
-The test checks the red-black properties after every one of 16,000 seeded random operations and compares the sorted results with std::map. It also walks in reverse, checks independent copies, and removes 4,000 keys in sorted order.
+The first command with input prints **blue 2** and **slug 1** on separate lines, with tab-separated counts. The second prints just the two words.
 
-The point was to make balancing mistakes obvious: the invariant tests check the tree after each update, not just the final output. This standalone version uses its own interface and test cases.
+## What I wanted to check
+
+It's easy for a tree to return the right answer once and still be out of balance. The tests check the red-black rules throughout 16,000 seeded operations, compare contents to std::map, and delete 4,000 keys in order. They also cover reverse traversal, copies, and exact CLI output. The tree uses rotations, recoloring, and unique pointers for node ownership. Lookups and updates are O(log n); a full sorted traversal is O(n).
